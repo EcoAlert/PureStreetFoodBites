@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Fonts */
+@font-face { font-family: "Fraunces"; font-weight: 100 900; src: url("../fonts/fraunces-latin-opsz-normal.woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 100 900; font-style: italic; src: url("../fonts/fraunces-latin-opsz-italic.woff2"); }
+@font-face { font-family: "DM Sans"; font-weight: 100 1000; src: url("../fonts/dm-sans-latin-opsz-normal.woff2"); }
+
+/* Colors and fonts. Example: --color-coral gives bg-coral, text-coral, border-coral */
+@theme {
+  --color-ivory: #fff8f1;
+  --color-peach: #fce8dc;
+  --color-coral: #f4a88a;
+  --color-sage: #ddebdd;
+  --color-butter: #fff0cc;
+  --color-rose: #efdde0;
+  --color-charcoal: #51443f;
+  --color-warmgrey: #82736d;
+
+  --color-text: #71625c;   /* normal text */
+  --color-rust: #9b5039;   /* links */
+  --color-mint: #edf4e9;   /* top bar */
+  --color-green: #355c45;  /* text on green */
+  --color-line: #f0dfd3;   /* borders */
+
+  --font-sans: "DM Sans", sans-serif;
+  --font-title: "Fraunces", serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-white text-text; font-size: 17px; }
+  h1, h2, h3 { @apply font-title font-semibold text-charcoal tracking-tight; }
+  button, summary { cursor: pointer; }
+}
+
+/* Reusable classes */
+@layer components {
+  .container-page { @apply mx-auto px-5; max-width: 1360px; }
+
+  .title-hero { @apply text-5xl leading-none md:text-7xl xl:text-8xl; letter-spacing: -0.05em; }
+  .title-page { @apply text-5xl leading-none md:text-7xl; letter-spacing: -0.05em; }
+  .title-section { @apply text-4xl md:text-5xl; letter-spacing: -0.03em; }
+  .title-small { @apply text-3xl; }
+  .label { @apply font-semibold uppercase tracking-widest text-rust; }
+
+  .btn { @apply inline-flex items-center justify-center gap-3 rounded-2xl px-6 py-3 font-semibold whitespace-nowrap; }
+  .btn-main { @apply bg-coral text-charcoal hover:bg-peach; }
+  .btn-white { @apply border border-line bg-white text-charcoal hover:bg-ivory; }
+  .link { @apply inline-flex items-center gap-2 font-semibold text-rust hover:underline; }
+
+  .card { @apply block overflow-hidden rounded-3xl border border-line bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg; }
+  .box { @apply rounded-3xl border border-line bg-white p-6 shadow-sm md:p-8; }
+  .message { @apply rounded-2xl bg-butter px-4 py-3 text-charcoal; }
+
+  .badge { @apply inline-flex items-center gap-2 rounded-full bg-ivory px-4 py-1 text-sm font-semibold text-rust; }
+  .badge-good { @apply bg-sage text-green; }
+  .badge-fair { @apply bg-butter text-yellow-900; }
+  .badge-poor { @apply bg-rose text-rose-900; }
+
+  .input { @apply w-full rounded-2xl border border-line bg-white px-4 py-3 text-lg text-charcoal; }
+  .filter { @apply rounded-2xl border border-line bg-white px-6 py-3 font-semibold text-charcoal; }
+  .filter.active { @apply border-coral bg-coral; }
+
+  .nav-link { @apply border-b-2 border-transparent py-1 font-semibold hover:text-rust; }
+  .nav-link.active { @apply border-coral text-rust; }
+}

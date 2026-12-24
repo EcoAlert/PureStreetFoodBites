@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dish | PureStreetFoodBites</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main>
+    <section class="container-page py-16">
+      <a class="link" href="dishes.html"><span data-icon="left"></span> All dishes</a>
+
+      <div id="details" class="mt-8">
+        <!-- Top part -->
+        <div class="grid items-center gap-8 rounded-3xl bg-ivory p-5 md:p-7 lg:grid-cols-2 lg:gap-16">
+          <img id="image" class="h-64 w-full rounded-2xl object-cover md:h-96" alt="">
+          <div>
+            <p id="category" class="label"></p>
+            <h1 id="name" class="title-page mt-5"></h1>
+            <p id="description" class="mt-5 text-xl"></p>
+          </div>
+        </div>
+
+        <!-- About -->
+        <div class="box mt-8 grid gap-8 lg:grid-cols-3">
+          <div class="lg:col-span-2">
+            <h2 class="title-small">About this dish</h2>
+            <p id="about" class="mt-4 mb-5 text-lg"></p>
+            <a class="btn btn-white" href="#places">Find places to try it <span data-icon="right"></span></a>
+          </div>
+          <div class="space-y-3">
+            <p><b class="text-charcoal">Main ingredients</b><br><span id="ingredients"></span></p>
+            <p><b class="text-charcoal">Taste</b><br><span id="taste"></span></p>
+            <p><b class="text-charcoal">Hygiene check</b><br><span id="hygiene"></span></p>
+          </div>
+        </div>
+
+        <!-- Vendors -->
+        <h2 id="places" class="title-small mt-14 mb-6">Places to try it</h2>
+        <div id="vendors" class="grid gap-7 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/dish.js"></script>
+</body>
+</html>

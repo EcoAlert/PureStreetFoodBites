@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Area guide | PureStreetFoodBites</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main>
+    <section class="container-page py-16">
+      <a class="link" href="areas.html"><span data-icon="left"></span> All area guides</a>
+
+      <div id="details" class="mt-8">
+        <!-- Top part -->
+        <div class="grid items-center gap-8 rounded-3xl bg-ivory p-5 md:p-7 lg:grid-cols-2 lg:gap-16">
+          <img id="image" class="h-64 w-full rounded-2xl object-cover md:h-96" alt="">
+          <div>
+            <p id="location" class="label"></p>
+            <h1 id="name" class="title-page mt-5"></h1>
+            <p id="description" class="mt-5 text-xl"></p>
+          </div>
+        </div>
+
+        <!-- Plan your visit -->
+        <div class="box mt-8">
+          <h2 class="title-small">Plan your visit</h2>
+          <p id="plan" class="mt-4 max-w-4xl text-lg"></p>
+          <p class="mt-4 text-lg font-semibold text-charcoal">Popular dishes: <span id="popular" class="text-rust"></span></p>
+        </div>
+
+        <!-- Food spots -->
+        <h2 class="title-small mt-14 mb-6">Where to go</h2>
+        <div id="spots" class="grid gap-7 md:grid-cols-2"></div>
+
+        <!-- Vendors -->
+        <h2 class="title-small mt-14 mb-6">Vendors in this area</h2>
+        <div id="vendors" class="grid gap-7 md:grid-cols-2 lg:grid-cols-3"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/area.js"></script>
+</body>
+</html>
