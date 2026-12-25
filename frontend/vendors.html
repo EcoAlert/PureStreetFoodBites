@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vendors | PureStreetFoodBites</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main>
+    <!-- Page title -->
+    <section class="border-b border-line bg-ivory py-16">
+      <div class="container-page">
+        <p class="label">Meet the makers</p>
+        <h1 class="title-page mt-6">Find a vendor</h1>
+        <p class="mt-6 max-w-3xl text-xl">Explore sample street food stalls by location, specialty, and hygiene rating.</p>
+      </div>
+    </section>
+
+    <section class="container-page py-16">
+      <!-- Search and filters -->
+      <div class="flex flex-col gap-4 rounded-3xl border border-line bg-ivory p-4 lg:flex-row">
+        <div class="lg:w-96">
+          <input id="search" class="input" type="search" placeholder="Search vendors..." aria-label="Search vendors">
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <button class="filter active" data-hygiene="All">All vendors</button>
+          <button class="filter" data-hygiene="Good">Good</button>
+          <button class="filter" data-hygiene="Fair">Fair</button>
+          <button class="filter" data-hygiene="Poor">Poor</button>
+        </div>
+      </div>
+
+      <p id="count" class="mt-7 mb-4 font-semibold"></p>
+      <div id="vendors" class="grid gap-7 md:grid-cols-2 lg:grid-cols-3"><p>Loading...</p></div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/vendors.js"></script>
+</body>
+</html>

@@ -6,9 +6,7 @@ async function showHome() {
 
 document.getElementById("search-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  // Member 2: when search.html is ready, use this line instead of the alert
-  // location.href = "search.html?q=" + encodeURIComponent(document.getElementById("search").value);
-  alert("The search page is coming soon.");
+  location.href = "search.html?q=" + encodeURIComponent(document.getElementById("search").value);
 });
 
 showHome();

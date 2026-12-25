@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hygiene Tips | PureStreetFoodBites</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main>
+    <!-- Page title -->
+    <section class="border-b border-line bg-ivory py-16">
+      <div class="container-page">
+        <p class="label">Eat with care</p>
+        <h1 class="title-page mt-6">Hygiene tips</h1>
+        <p class="mt-6 max-w-3xl text-xl">A few quick checks can help you make more informed choices when enjoying street food.</p>
+      </div>
+    </section>
+
+    <section class="container-page py-16">
+      <!-- Tips -->
+      <div class="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div class="box">
+          <span class="inline-block rounded-2xl bg-peach p-3 text-charcoal" data-icon="bowl" data-size="32"></span>
+          <h2 class="mt-5 text-2xl">Choose food cooked fresh</h2>
+          <p class="mt-2">Look for dishes cooked to order and served steaming hot. Avoid cooked items that have been sitting at room temperature.</p>
+        </div>
+        <div class="box">
+          <span class="inline-block rounded-2xl bg-sage p-3 text-charcoal" data-icon="shield" data-size="32"></span>
+          <h2 class="mt-5 text-2xl">Look for clean hands and tools</h2>
+          <p class="mt-2">Notice how vendors handle utensils and whether they separate raw ingredients from ready-to-eat food.</p>
+        </div>
+        <div class="box">
+          <span class="inline-block rounded-2xl bg-butter p-3 text-charcoal" data-icon="leaf" data-size="32"></span>
+          <h2 class="mt-5 text-2xl">Be mindful of water and ice</h2>
+          <p class="mt-2">If you’re unsure about the water source, choose sealed drinking water and skip unfamiliar ice or uncooked sauces.</p>
+        </div>
+      </div>
+
+      <!-- Do and Don't -->
+      <div class="mt-8 grid gap-7 md:grid-cols-2">
+        <div class="rounded-3xl bg-mint p-8">
+          <h2 class="title-small">Do</h2>
+          <ul class="mt-4 space-y-4 text-charcoal">
+            <li class="flex gap-3"><span data-icon="check"></span> Wash or sanitize your hands before eating.</li>
+            <li class="flex gap-3"><span data-icon="check"></span> Choose food that is covered and freshly prepared.</li>
+            <li class="flex gap-3"><span data-icon="check"></span> Check that plates and utensils look clean.</li>
+          </ul>
+        </div>
+        <div class="rounded-3xl bg-rose/50 p-8">
+          <h2 class="title-small">Don’t</h2>
+          <ul class="mt-4 space-y-4 text-charcoal">
+            <li class="flex gap-3"><span data-icon="cross"></span> Ignore food exposed to flies, dust, or waste.</li>
+            <li class="flex gap-3"><span data-icon="cross"></span> Choose reheated food that is still lukewarm.</li>
+            <li class="flex gap-3"><span data-icon="cross"></span> Assume a hygiene badge guarantees food safety.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Checklist -->
+      <div class="box mt-8">
+        <h2 class="title-small">Before-you-eat checklist</h2>
+        <p class="mt-2 mb-4 font-semibold"><span id="checked">0</span> of 4 checked</p>
+        <div id="checklist" class="grid gap-3 md:grid-cols-2"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/hygiene-tips.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My profile | PureStreetFoodBites</title>
+  <link rel="icon" href="assets/images/favicon.svg">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div id="navbar"></div>
+
+  <main>
+    <!-- Page title -->
+    <section class="border-b border-line bg-ivory py-16">
+      <div class="container-page">
+        <p class="label">My profile</p>
+        <h1 id="title" class="title-page mt-6 break-words">Hi</h1>
+      </div>
+    </section>
+
+    <section class="container-page grid items-start gap-7 py-16 lg:grid-cols-3">
+      <!-- User information -->
+      <div class="box">
+        <h2 class="title-small">My information</h2>
+        <form id="profile-form" class="mt-5">
+          <p class="font-semibold text-charcoal">Email</p>
+          <p id="email" class="mb-5 break-words"></p>
+
+          <label class="mb-2 block font-semibold text-charcoal" for="name">Name</label>
+          <input id="name" class="input mb-5" type="text" maxlength="50" required>
+
+          <p id="message" class="message mb-5 hidden" role="status"></p>
+          <button class="btn btn-main w-full">Save changes</button>
+        </form>
+        <button class="logout btn btn-white mt-3 w-full">Log out</button>
+      </div>
+
+      <!-- My reviews -->
+      <div class="box lg:col-span-2">
+        <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <h2 class="title-small">My reviews (<span id="review-count">0</span>)</h2>
+          <a class="btn btn-white" href="write-review.html">Write a review</a>
+        </div>
+        <div id="my-reviews" class="space-y-6"><p>Loading...</p></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/profile.js"></script>
+</body>
+</html>

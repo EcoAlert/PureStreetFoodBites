@@ -2,11 +2,19 @@
 
 const SITE_NAME = "PureStreetFoodBites";
 
-// Pages that are not built yet. Member 2: remove a page from here when it is ready.
-const comingSoon = ["vendors.html", "vendor.html", "hygiene-tips.html", "search.html", "write-review.html", "admin.html"];
+// Pages that are not built yet. Remove a page from here when it is ready.
+const comingSoon = ["admin.html"];
 
 // Pages that need login
-const loginPages = ["dish.html", "area.html", "vendor.html", "write-review.html", "admin.html"];
+const loginPages = ["dish.html", "area.html", "vendor.html", "write-review.html", "profile.html", "admin.html"];
+
+// The 4 points checked for every vendor
+const hygienePoints = [
+  "Clean utensils and serving surfaces",
+  "Food stored covered",
+  "Handwashing or clean serving tools",
+  "Food prepared fresh or kept hot"
+];
 
 // ---------- Icons ----------
 const icons = {
@@ -18,6 +26,10 @@ const icons = {
   search: '<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/>',
   pin: '<path d="M12 21s7-5.5 7-11a7 7 0 0 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/>',
   fork: '<path d="M5 3v5a2.5 2.5 0 0 0 5 0V3M7.5 3v18M18 21V3c-2.5 1-4 4-4 8.5h4"/>',
+  check: '<path d="M5 12l5 5L19 7"/>',
+  cross: '<path d="M6 6l12 12M18 6L6 18"/>',
+  leaf: '<path d="M4 20C6 15 9 12 14 10M6 17C3 9 10 4 20 4c0 10-5 17-13 14"/>',
+  chat: '<path d="M4 5h16v12H9l-5 4V5ZM8 9h8M8 13h5"/>',
   menu: '<path d="M4 7h16M4 12h16M4 17h16"/>'
 };
 
@@ -68,6 +80,7 @@ async function showNavbar() {
         <summary class="font-semibold text-charcoal">Hi, ${safeText(user.name)}</summary>
         <div class="absolute z-10 mt-2 w-48 rounded-2xl border border-line bg-white p-4 shadow-lg lg:right-0">
           ${user.role === "admin" ? '<a class="block pb-3 hover:text-rust" href="admin.html">Admin dashboard</a>' : ""}
+          <a class="block pb-3 hover:text-rust" href="profile.html">My profile</a>
           <button class="logout hover:text-rust">Log out</button>
         </div>
       </details>`;
@@ -82,11 +95,11 @@ async function showNavbar() {
     <header class="border-b border-line bg-white py-5">
       <div class="container-page flex items-center justify-between">
         ${logo}
-                <nav class="hidden gap-4 text-sm whitespace-nowrap lg:flex xl:gap-6 xl:text-base">${navLinks}</nav>
+        <nav class="hidden gap-4 text-sm whitespace-nowrap lg:flex xl:gap-6 xl:text-base">${navLinks}</nav>
         <div class="hidden items-center gap-4 text-sm whitespace-nowrap lg:flex xl:gap-6 xl:text-base">${account} ${reviewButton}</div>
         <button id="menu-button" class="rounded-2xl border border-line p-3 text-charcoal lg:hidden" aria-label="Open or close menu">${icon("menu")}</button>
       </div>
-          <div id="mobile-menu" class="container-page hidden lg:hidden">
+      <div id="mobile-menu" class="container-page hidden lg:hidden">
         <nav class="flex flex-col items-start gap-3 py-5">${navLinks}</nav>
         <div class="flex flex-col items-start gap-5">${account} ${reviewButton}</div>
       </div>
@@ -125,6 +138,7 @@ function showFooter() {
         <div>
           <p class="mb-3 font-semibold text-charcoal">Community</p>
           <div class="flex flex-wrap gap-5">
+            <a class="hover:text-rust" href="reviews.html">Reviews</a>
             <a class="hover:text-rust" href="write-review.html">Write a review</a>
             <a class="hover:text-rust" href="admin.html">Admin</a>
           </div>
@@ -184,11 +198,28 @@ function areaCard(area) {
     </a>`;
 }
 
+// Example: stars(4) gives ★★★★☆
+function stars(rating) {
+  return `<span class="text-xl text-rust" role="img" aria-label="${rating} out of 5 stars">${"★".repeat(rating)}${"☆".repeat(5 - rating)}</span>`;
+}
+
+function reviewCard(review) {
+  return `
+    <div class="rounded-2xl bg-ivory p-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <b class="text-charcoal">${safeText(review.name)}</b>
+        ${stars(review.rating)}
+      </div>
+      <p class="mt-2 break-words">${safeText(review.comment)}</p>
+      <p class="mt-2 text-sm">${review.date}</p>
+    </div>`;
+}
+
 // Shows a list of cards inside a box
-function showCards(boxId, items, cardFunction) {
+function showCards(boxId, items, cardFunction, emptyText = "Nothing found.") {
   const box = document.getElementById(boxId);
   if (items.length === 0) {
-    box.innerHTML = '<p class="message">Nothing found.</p>';
+    box.innerHTML = `<p class="message">${emptyText}</p>`;
   } else {
     box.innerHTML = items.map(cardFunction).join("");
   }

@@ -72,6 +72,8 @@ const vendors = [
     location: "Dhanmondi, Dhaka",
     area: "Dhanmondi Lake",
     specialty: "Fuchka",
+    description: "A busy roadside cart where each plate of fuchka is filled in front of you.",
+    checklist: [true, true, true, true],
     hygiene: "Good",
     image: "assets/images/vendor-nazir-fuchka.jpg"
   },
@@ -81,6 +83,8 @@ const vendors = [
     location: "Dhanmondi Lake, Dhaka",
     area: "Dhanmondi Lake",
     specialty: "Jhalmuri",
+    description: "A lakeside stall that mixes jhalmuri fresh for evening walkers.",
+    checklist: [true, false, false, true],
     hygiene: "Fair",
     image: "assets/images/vendor-lakeview-muri.jpg"
   },
@@ -90,8 +94,50 @@ const vendors = [
     location: "Old Dhaka",
     area: "Old Dhaka",
     specialty: "Beef Tehari",
+    description: "A small Old Dhaka shop serving spiced beef tehari through the evening.",
+    checklist: [false, false, false, true],
     hygiene: "Poor",
     image: "assets/images/vendor-old-town-tehari.jpg"
+  }
+];
+
+// Sample reviews. Status can be Approved, Pending or Rejected.
+const sampleReviews = [
+  {
+    vendorSlug: "nazirs-fuchka-cart",
+    email: "nadia@example.com",
+    name: "Nadia R.",
+    rating: 5,
+    comment: "The fuchka was assembled fresh, and the tamarind water was kept covered.",
+    date: "2026-12-18",
+    status: "Approved"
+  },
+  {
+    vendorSlug: "lakeview-muri-corner",
+    email: "user@example.com",
+    name: "Test User",
+    rating: 4,
+    comment: "Tasty jhalmuri, mixed to order. The chopped onions could be covered.",
+    date: "2026-12-16",
+    status: "Approved"
+  },
+  {
+    vendorSlug: "old-town-tehari-house",
+    email: "user@example.com",
+    name: "Test User",
+    rating: 2,
+    comment: "Good flavor, but the serving counter was not clean.",
+    date: "2026-12-20",
+    status: "Pending"
+  },
+  {
+    vendorSlug: "nazirs-fuchka-cart",
+    email: "user@example.com",
+    name: "Test User",
+    rating: 1,
+    comment: "Call this number for cheap catering offers.",
+    date: "2026-12-12",
+    status: "Rejected"
   }
 ];
 
